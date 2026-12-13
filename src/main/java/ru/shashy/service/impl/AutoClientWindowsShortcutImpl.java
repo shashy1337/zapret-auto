@@ -89,7 +89,7 @@ public class AutoClientWindowsShortcutImpl implements AutoClientShortcut {
         try {
             relativized = base.relativize(sourceFile);
         } catch (IllegalArgumentException e) {
-            return sourceFile; // source is not under the zapret install dir
+            return sourceFile;
         }
         if (relativized.getNameCount() < 2
                 || !relativized.getName(0).toString().startsWith(ZapretEnum.VERSION_DIR_PREFIX.getName())) {
@@ -99,11 +99,16 @@ public class AutoClientWindowsShortcutImpl implements AutoClientShortcut {
         return launcher != null ? launcher : sourceFile;
     }
 
+    /**
+     * Returns the zapret install directory from the environment variable, or
+     * {@code null} when it is not set yet so callers can fall back to a direct
+     * shortcut.
+     */
     private String tryGetZapretDir() {
         try {
             return EnvironmentUtil.getEnvironmentVariable(ZapretEnum.ZAPRET_AUTO_NAME.getName());
         } catch (RuntimeException e) {
-            return null; // env var not set yet -> fall back to a direct shortcut
+            return null;
         }
     }
 

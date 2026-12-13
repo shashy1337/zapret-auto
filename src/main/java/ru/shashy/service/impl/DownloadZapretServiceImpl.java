@@ -46,7 +46,6 @@ public class DownloadZapretServiceImpl implements DownloadZapretService {
             HttpResponse<Path> rs = httpClient.send(rq, HttpResponse.BodyHandlers.ofFile(targetPath));
 
             if (rs.statusCode() != 200) {
-                // ofFile already wrote the error body to disk; drop the partial file
                 Files.deleteIfExists(targetPath);
                 throw new IllegalStateException("Download failure: HTTP " + rs.statusCode() + " for " + url);
             }

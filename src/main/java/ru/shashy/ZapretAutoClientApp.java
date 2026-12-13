@@ -20,7 +20,6 @@ public class ZapretAutoClientApp {
         var autoClientShortcut = new AutoClientWindowsShortcutImpl(vbsService);
 
         CommandLine commandLine = new CommandLine(new ZapretAutoCLI(downloadService, zipService, autoClientShortcut));
-        // Print a single clean [ERROR] line instead of a full stack trace; honor IExitCodeGenerator codes
         commandLine.setExecutionExceptionHandler((ex, cmd, parseResult) -> {
             Throwable root = ex;
             while (root.getCause() != null && root.getMessage() == null) {
