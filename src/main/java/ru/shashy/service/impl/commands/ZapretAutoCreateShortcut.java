@@ -10,7 +10,8 @@ public class ZapretAutoCreateShortcut implements Runnable {
     @ParentCommand
     private ZapretAutoCLI cli;
 
-    @Option(names = {"-p", "--path"}, description = "Target directory to save zip")
+    @Option(names = {"-p", "--path"}, required = true,
+            description = "Path to the file (e.g. zapret bat/exe) the shortcut should point to")
     private String shortcutPath;
 
     @Override
