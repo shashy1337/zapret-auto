@@ -6,6 +6,7 @@ import ru.shashy.enums.ZapretEnum;
 import ru.shashy.exceptions.NotFoundException;
 import ru.shashy.util.EnvironmentUtil;
 import ru.shashy.util.PathUtil;
+import ru.shashy.util.VersionDirUtil;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,6 +28,7 @@ public class ZapretAutoUpdateCommand implements Runnable {
             );
             cli.getZipService().unzip(zipPath, Path.of(zapretPath));
             Files.deleteIfExists(targetUpdate);
+            VersionDirUtil.removeStaleVersionDirs(Path.of(zapretPath));
         } catch (IOException e) {
             throw new IllegalStateException("Update failed: " + e.getMessage(), e);
         }
