@@ -85,13 +85,6 @@ java -jar target/ZapretAutoClient-1.2.0.jar --help
 
 Requires JDK 17+ to run; builds fine on newer JDKs (Lombok is registered as an explicit annotation processor path).
 
-## Security notice
-
-⚠️ **Never run PowerShell one-liners from issue/release comments** that download and execute remote code
-(`iex (irm ...)`, especially with obfuscated URLs). This project's fixes always ship as versioned releases.
-If you ever executed such a command, treat the machine as compromised: rotate passwords and inspect startup items
-and scheduled tasks.
-
 ## License
 
 No license file is currently specified. All rights reserved by the author unless stated otherwise.
