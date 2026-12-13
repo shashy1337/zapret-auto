@@ -72,7 +72,6 @@ class VersionDirUtilTest {
     @Test
     void removeStaleVersionDirsIsNoOpForMissingBase() {
         VersionDirUtil.removeStaleVersionDirs(baseDir.resolve("nope"));
-        // no exception expected; nothing to assert beyond not blowing up
     }
 
     private Path createVersionDirs(String... names) throws IOException {

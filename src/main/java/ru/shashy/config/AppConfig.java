@@ -18,7 +18,6 @@ public final class AppConfig {
 
 
     public AppConfig() {
-        // No Spring context here (plain picocli CLI), so a dedicated mapper is intentional
         // mjg:ignore SPRING-001
         this.objectMapper = new ObjectMapper();
         this.httpClient = HttpClient.newBuilder()

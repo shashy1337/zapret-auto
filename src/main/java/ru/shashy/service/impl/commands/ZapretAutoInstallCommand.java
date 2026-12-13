@@ -22,6 +22,11 @@ public class ZapretAutoInstallCommand implements Runnable {
     @Option(names = {"-d", "--dir"}, description = "Target directory to save zip")
     private String targetDir;
 
+    /**
+     * Downloads the release asset when missing, extracts it into the target
+     * directory, removes superseded version directories and points the
+     * {@code ZapretAuto} environment variable at the extracted directory.
+     */
     @Override
     public void run() {
         try {
@@ -30,17 +35,14 @@ public class ZapretAutoInstallCommand implements Runnable {
                     ZapretEnum.ASSET_NAME.getName(),
                     ZapretEnum.ZAPRET_AUTO_NAME.getName()
             );
-            // Download the asset first if it was not fetched by the `download` command
             if (!Files.isRegularFile(targetDirPath)) {
                 cli.getDownloadZapretService().getLatest(targetDirPath)
                         .orElseThrow(() -> new NotFoundException("Failed to download latest release"));
             }
             Path parent = targetDirPath.getParent();
-            // Throws on failure so we never delete the zip or set a broken env var
             cli.getZipService().unzip(targetDirPath, parent);
             Files.deleteIfExists(targetDirPath);
             VersionDirUtil.removeStaleVersionDirs(parent);
-            // The env var must point to the extracted directory (used by `update`), not the deleted zip
             EnvironmentUtil.createEnvironmentVariable(parent.getFileName().toString(), parent.toString());
         } catch (IOException e) {
             throw new IllegalStateException("Install failed: " + e.getMessage(), e);
