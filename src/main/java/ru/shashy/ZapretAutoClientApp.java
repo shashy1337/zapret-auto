@@ -19,7 +19,18 @@ public class ZapretAutoClientApp {
         var vbsService = new VBSServiceImpl();
         var autoClientShortcut = new AutoClientWindowsShortcutImpl(vbsService);
 
-        int exitCode = new CommandLine(new ZapretAutoCLI(downloadService, zipService, autoClientShortcut)).execute(args);
+        CommandLine commandLine = new CommandLine(new ZapretAutoCLI(downloadService, zipService, autoClientShortcut));
+        // Print a single clean [ERROR] line instead of a full stack trace; honor IExitCodeGenerator codes
+        commandLine.setExecutionExceptionHandler((ex, cmd, parseResult) -> {
+            Throwable root = ex;
+            while (root.getCause() != null && root.getMessage() == null) {
+                root = root.getCause();
+            }
+            System.err.printf("[ERROR] %s%n", root.getMessage() != null ? root.getMessage() : ex.toString());
+            return ex instanceof CommandLine.IExitCodeGenerator generator ? generator.getExitCode() : 1;
+        });
+
+        int exitCode = commandLine.execute(args);
         System.exit(exitCode);
     }
 }
