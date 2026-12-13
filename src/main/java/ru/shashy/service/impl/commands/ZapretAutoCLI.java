@@ -5,6 +5,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
+import ru.shashy.AppVersionProvider;
 import ru.shashy.service.AutoClientShortcut;
 import ru.shashy.service.DownloadZapretService;
 import ru.shashy.service.ZipService;
@@ -13,7 +14,7 @@ import ru.shashy.service.ZipService;
         name = "zapret-auto",
         mixinStandardHelpOptions = true,
         description = "Zapret-auto CLI helper",
-        version = "1.1.0",
+        versionProvider = AppVersionProvider.class,
         subcommands = {
                 ZapretAutoDownloadCommand.class,
                 ZapretAutoInstallCommand.class,
