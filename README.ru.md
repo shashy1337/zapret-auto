@@ -38,7 +38,7 @@ zapret-auto --help
 ### Ручная установка
 
 ```bat
-jbang app install --force --fresh --name zapret-auto -m ru.shashy.ZapretAutoClientApp ZapretAutoClient-1.2.0.jar
+jbang app install --force --fresh --name zapret-auto -m ru.shashy.ZapretAutoClientApp ZapretAutoClient-1.3.0.jar
 ```
 
 ## Использование
@@ -80,17 +80,10 @@ Startup\Zapret.lnk → ZapretAuto\zapret-startup.vbs → <самая свежа�
 
 ```bash
 mvn clean package   # запускает тесты, создаёт target/ZapretAutoClient-<version>.jar (fat jar)
-java -jar target/ZapretAutoClient-1.2.0.jar --help
+java -jar target/ZapretAutoClient-1.3.0.jar --help
 ```
 
 Для запуска нужна JDK 17+; сборка работает и на более новых JDK (Lombok подключён как явный annotation processor path).
-
-## Предостережение о безопасности
-
-⚠️ **Никогда не выполняйте PowerShell-однострочники из комментариев к issue/релизам**, которые скачивают и исполняют
-чужой код (`iex (irm ...)`, особенно с обфусцированными URL). Исправления этого проекта всегда выпускаются
-как версионированные релизы. Если вы когда-либо выполнили такую команду — считайте машину скомпрометированной:
-смените пароли и проверьте элементы автозагрузки и планировщик задач.
 
 ## Лицензия
 
