@@ -7,6 +7,7 @@ import ru.shashy.enums.ZapretEnum;
 import ru.shashy.exceptions.NotFoundException;
 import ru.shashy.util.EnvironmentUtil;
 import ru.shashy.util.PathUtil;
+import ru.shashy.util.VersionDirUtil;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -38,6 +39,7 @@ public class ZapretAutoInstallCommand implements Runnable {
             // Throws on failure so we never delete the zip or set a broken env var
             cli.getZipService().unzip(targetDirPath, parent);
             Files.deleteIfExists(targetDirPath);
+            VersionDirUtil.removeStaleVersionDirs(parent);
             // The env var must point to the extracted directory (used by `update`), not the deleted zip
             EnvironmentUtil.createEnvironmentVariable(parent.getFileName().toString(), parent.toString());
         } catch (IOException e) {
