@@ -9,12 +9,10 @@ import java.nio.file.Path;
 
 public class ZipServiceImpl implements ZipService {
     @Override
-    public void unzip(@NonNull Path zipFilePath, @NonNull Path targetPath) {
+    public void unzip(@NonNull Path zipFilePath, @NonNull Path targetPath) throws IOException {
         try (ZipFile zipFile = new ZipFile(zipFilePath.toFile())) {
             zipFile.extractAll(targetPath.toString());
             System.out.println("[INFO] Success unzip file");
-        } catch (IOException e) {
-            System.err.printf("[ERROR] Error unzipping file %s%n", e.getMessage());
         }
     }
 }
