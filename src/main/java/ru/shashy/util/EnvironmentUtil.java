@@ -40,7 +40,7 @@ public class EnvironmentUtil {
         if (isEnvExist(envKey)) {
             return System.getenv(envKey);
         }
-        throw new RuntimeException("[ERROR] environment var " + envKey + " not exists");
+        throw new IllegalStateException("environment variable " + envKey + " is not set; run 'install' first");
     }
 
     private static boolean isEnvExist(@NonNull String envKey) {
