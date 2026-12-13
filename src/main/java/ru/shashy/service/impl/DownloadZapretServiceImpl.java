@@ -9,6 +9,7 @@ import ru.shashy.service.DownloadZapretService;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -45,7 +46,9 @@ public class DownloadZapretServiceImpl implements DownloadZapretService {
             HttpResponse<Path> rs = httpClient.send(rq, HttpResponse.BodyHandlers.ofFile(targetPath));
 
             if (rs.statusCode() != 200) {
-                throw new IllegalStateException("Download failure: " + rs.statusCode());
+                // ofFile already wrote the error body to disk; drop the partial file
+                Files.deleteIfExists(targetPath);
+                throw new IllegalStateException("Download failure: HTTP " + rs.statusCode() + " for " + url);
             }
 
             System.out.printf("[INFO] Success download latest. Path: %s%n", targetPath);
@@ -65,7 +68,14 @@ public class DownloadZapretServiceImpl implements DownloadZapretService {
             HttpRequest rq = buildRequest(LATEST_RELEASE).GET().build();
             HttpResponse<String> rs = httpClient.send(rq, HttpResponse.BodyHandlers.ofString());
 
+            if (rs.statusCode() != 200) {
+                throw new NotFoundException("GitHub API returned HTTP " + rs.statusCode() + " for " + LATEST_RELEASE);
+            }
+
             MetaGitHubInfoRsDTO metaInfo = objectMapper.readValue(rs.body(), MetaGitHubInfoRsDTO.class);
+            if (metaInfo == null || metaInfo.assets() == null) {
+                return Optional.empty();
+            }
             return metaInfo.assets()
                     .stream()
                     .map(AssetRsDTO::browserDownloadUrl)
